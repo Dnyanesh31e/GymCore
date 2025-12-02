@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Upload</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="Choosefile.css">
+    <style>
+        /* Your existing CSS remains the same */
+        /* ... */
+    </style>
+</head>
+<body>
+    <span id="arr">
+        <a href="Facilities.html">
+            <img src="arrow_back_32dp_000000_FILL0_wght400_GRAD0_opsz40.svg" alt="Arrow"> 
+        </a>
+    </span>
+    
+    <form class="box" id="uploadForm">
+        <div class="pictures-container" id="picturesContainer">
+            <!-- Initial 3 upload containers will be added by JavaScript -->
+        </div>
+        
+        <div class="add-more-container">
+            <button type="button" id="addMoreBtn" class="add-more-btn">
+                <i class="fas fa-plus"></i> Add More Photos
+            </button>
+        </div>
+        
+        <div class="sub">
+            <button type="submit" class="form-btn">Submit</button>
+        </div>
+    </form>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const picturesContainer = document.getElementById('picturesContainer');
+            const addMoreBtn = document.getElementById('addMoreBtn');
+            const uploadForm = document.getElementById('uploadForm');
+            const maxUploads = 10;
+            
+            // Create initial 3 upload containers
+            createUploadContainers(3);
+            
+            // Add more photos button click handler
+            addMoreBtn.addEventListener('click', function() {
+                const currentContainers = document.querySelectorAll('.upload-container');
+                if (currentContainers.length < maxUploads) {
+                    createUploadContainers(1);
+                    
+                    // Scroll to the new container
+                    const newContainer = picturesContainer.lastElementChild;
+                    newContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                } else {
+                    alert(`Maximum ${maxUploads} photos allowed`);
+                }
+            });
+            
+            // Form submission handler
+            uploadForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Collect all the photo URLs
+                const photoUrls = Array.from(document.querySelectorAll('.image-preview[src]'))
+                    .map(img => img.src)
+                    .filter(src => src !== '');
+                
+                // Save to localStorage
+                localStorage.setItem('gymPhotos', JSON.stringify(photoUrls));
+                
+                // Show success message
+                const submitBtn = document.querySelector('.form-btn');
+                submitBtn.innerHTML = '<i class="fas fa-check"></i> Photos Saved';
+                submitBtn.style.backgroundColor = '#000';
+                
+                // Redirect to profile page after delay
+                setTimeout(() => {
+                    window.location.href = 'Ownerprofile.html';
+                }, 1500);
+            });
+            
+            // Function to create upload containers
+            function createUploadContainers(count) {
+                for (let i = 0; i < count; i++) {
+                    const container = document.createElement('div');
+                    container.className = 'upload-container fade-in';
+                    
+                    container.innerHTML = `
+                        <label class="upload-label">
+                            <div class="upload-icon">
+                                <i class="fas fa-camera"></i>
+                            </div>
+                            <div class="upload-text">
+                                <span>Click to upload image</span>
+                            </div>
+                            <input type="file" class="upload-input" accept="image/*">
+                        </label>
+                        <img class="image-preview">
+                        <button class="remove-btn" title="Remove this image">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    `;
+                    
+                    picturesContainer.appendChild(container);
+                    
+                    // Set up event listeners for the new container
+                    setupUploadContainer(container);
+                }
+                
+                // Hide "Add More" button if we've reached max uploads
+                const currentContainers = document.querySelectorAll('.upload-container');
+                if (currentContainers.length >= maxUploads) {
+                    addMoreBtn.style.display = 'none';
+                }
+            }
+            
+            // Function to set up event listeners for an upload container
+            function setupUploadContainer(container) {
+                const uploadInput = container.querySelector('.upload-input');
+                const imagePreview = container.querySelector('.image-preview');
+                const removeBtn = container.querySelector('.remove-btn');
+                const uploadLabel = container.querySelector('.upload-label');
+                
+                // File input change handler
+                uploadInput.addEventListener('change', function(e) {
+                    const file = e.target.files[0];
+                    if (file) {
+                        // Validate file type
+                        if (!file.type.match('image.*')) {
+                            alert('Please select an image file (JPEG, PNG, etc.)');
+                            return;
+                        }
+                        
+                        // Create preview
+                        const reader = new FileReader();
+                        reader.onload = function(event) {
+                            imagePreview.src = event.target.result;
+                            imagePreview.style.display = 'block';
+                            uploadLabel.style.display = 'none';
+                            container.classList.add('has-image');
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                });
+                
+                // Remove button click handler
+                removeBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    uploadInput.value = '';
+                    imagePreview.src = '';
+                    imagePreview.style.display = 'none';
+                    uploadLabel.style.display = 'flex';
+                    container.classList.remove('has-image');
+                });
+                
+                // Click animation
+                container.addEventListener('click', function() {
+                    if (!container.classList.contains('has-image')) {
+                        container.style.transform = 'scale(0.98)';
+                        setTimeout(() => {
+                            container.style.transform = '';
+                        }, 200);
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

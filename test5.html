@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <link rel="stylesheet" href="test5.css">
+</head>
+<body>
+    <div class="container">
+        <a href="#" class="back-arrow">←</a>
+        <h2>Enter your Email or Phone number</h2>
+        <form id="login-form">
+            <label for="email">Email</label>
+            <div class="input-container">
+                <span class="icon">📧</span>
+                <input type="text" id="email" placeholder="Enter your Email" required>
+            </div>
+            <label for="password">Password</label>
+            <div class="input-container">
+                <span class="icon">🔒</span>
+                <input type="password" id="password" placeholder="Enter your Password" required>
+                <span class="show-password">👁️</span>
+            </div>
+            <div class="options">
+                <label>
+                    <input type="checkbox" id="remember-me"> Remember me
+                </label>
+                <a href="#" class="forgot-password">Forgot password?</a>
+            </div>
+            <button type="submit" class="sign-in-btn">Sign in</button>
+        </form>
+        <p class="signup-link">Don't have an account? <a href="#">Sign up</a></p>
+        <p class="or">Or With</p>
+        <button id="google-signin" class="google-btn">
+            <img src="https://www.google.com/favicon.ico" alt="Google Icon"> Google
+        </button>
+    </div>
+
+    <script src="test5.js"></script>
+</body>
+</html>

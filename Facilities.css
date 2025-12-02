@@ -1,0 +1,167 @@
+/* Facilities.css */
+* {
+  font-family: "Montserrat", sans-serif;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+#arr {
+  padding: 1.5em 0 0 2em;
+  height: 32px;
+  position: relative;
+  display: inline-block;
+  transition: all 0.3s ease;
+}
+
+#arr:hover {
+  padding-left: 1.8em;
+  transform: translateX(-5px);
+}
+
+.facilities-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2em;
+}
+
+.title {
+  font-size: 2em;
+  font-weight: 500;
+  text-align: center;
+  margin-bottom: 1.5em;
+  color: #000;
+  position: relative;
+}
+
+.title::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 3px;
+  background-color: #000;
+  margin: 0.5em auto 0;
+}
+
+.facilities-form {
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 2em;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.facilities-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 15px;
+  margin-bottom: 2em;
+}
+
+.facility-item {
+  position: relative;
+}
+
+.facility-checkbox {
+  position: absolute;
+  opacity: 0;
+}
+
+.facility-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 15px;
+  background-color: #fff;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  color: #000;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+  min-height: 50px;
+}
+
+.facility-label:hover {
+  border-color: #000;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.facility-checkbox:checked + .facility-label {
+  background-color: #000;
+  color: #fff;
+  border-color: #000;
+}
+
+.facility-checkbox:focus-visible + .facility-label {
+  outline: 2px solid #000;
+  outline-offset: 2px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 2em;
+}
+
+.form-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1em;
+  font-weight: 500;
+  padding: 12px 24px;
+  border-radius: 25px;
+  border: none;
+  background: #000;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.form-btn:hover {
+  background: #333;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.form-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.form-btn i {
+  transition: transform 0.3s ease;
+}
+
+.form-btn:hover i {
+  transform: translateX(3px);
+}
+
+/* Animation for checked items */
+@keyframes checkBounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(0.95); }
+}
+
+.facility-checkbox:checked + .facility-label {
+  animation: checkBounce 0.4s ease;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .facilities-grid {
+      grid-template-columns: 1fr;
+  }
+  
+  .title {
+      font-size: 1.5em;
+  }
+}

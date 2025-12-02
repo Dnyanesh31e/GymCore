@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Titan - Gym Owner Registration</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="Registerowner.css">
+    <style>
+        /* Your existing CSS remains the same */
+        /* ... */
+    </style>
+</head>
+<body>
+    <div class="container">
+        <span id="arr">
+            <a href="Main.html">
+                <img src="arrow_back_32dp_000000_FILL0_wght400_GRAD0_opsz40.svg" alt="Back Arrow"> 
+            </a>
+        </span>
+        
+        <div class="form-container">
+            <form id="registrationForm" class="form">
+                <p class="title">Register now and get full access to our app.</p>
+                
+                <!-- Profile Photo Upload -->
+                <div class="profile-photo-container">
+                    <div class="profile-photo-wrapper">
+                        <img id="profilePreview" src="default-profile.png" alt="Profile Photo">
+                        <label for="profileUpload" class="upload-btn">
+                            <i class="fas fa-camera"></i>
+                            <input type="file" id="profileUpload" accept="image/*">
+                        </label>
+                    </div>
+                </div>
+                
+                <label>
+                    <input required name="gymName" placeholder="" type="text" class="input">
+                    <span>Gym name</span>
+                </label>
+                
+                <div class="flex">
+                    <label>
+                        <input required name="firstName" placeholder="" type="text" class="input">
+                        <span>Firstname</span>
+                    </label>
+                    <label>
+                        <input required name="lastName" placeholder="" type="text" class="input">
+                        <span>Lastname</span>
+                    </label>
+                </div>  
+                
+                <label>
+                    <input required name="email" placeholder="" type="email" class="input">
+                    <span>Email</span>
+                </label>
+                
+                <label>
+                    <input required name="phone" placeholder="" type="tel" class="input">
+                    <span>Phone number</span>
+                </label>
+                
+                <label>
+                    <input required name="address" placeholder="" type="text" class="input">
+                    <span>Address</span>
+                </label>
+                
+                <label>
+                    <input required name="password" placeholder="" type="password" class="input">
+                    <span>Password</span>
+                </label>
+
+                <button type="submit" id="submitBtn">
+                    Submit
+                    <div class="arrow-wrapper">
+                        <div class="arrow"></div>
+                    </div>
+                </button> 
+                
+                <div id="successMessage" class="success-message">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Registration successful! Redirecting...</span>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('registrationForm');
+            const submitBtn = document.getElementById('submitBtn');
+            const profileUpload = document.getElementById('profileUpload');
+            const profilePreview = document.getElementById('profilePreview');
+            const successMessage = document.getElementById('successMessage');
+            
+            let profileFile = null;
+            let profilePhotoUrl = '';
+            
+            // Handle profile photo upload with preview
+            profileUpload.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    // Validate file type
+                    if (!file.type.match('image.*')) {
+                        alert('Please select an image file (JPEG, PNG, etc.)');
+                        return;
+                    }
+                    
+                    // Validate file size (max 2MB)
+                    if (file.size > 2 * 1024 * 1024) {
+                        alert('Image size should be less than 2MB');
+                        return;
+                    }
+                    
+                    profileFile = file;
+                    const reader = new FileReader();
+                    
+                    reader.onloadstart = function() {
+                        profilePreview.classList.add('loading');
+                    };
+                    
+                    reader.onload = function(event) {
+                        profilePhotoUrl = event.target.result;
+                        profilePreview.src = profilePhotoUrl;
+                        profilePreview.classList.remove('loading');
+                        
+                        // Add slight animation when image loads
+                        profilePreview.parentElement.style.transform = 'scale(1.05)';
+                        setTimeout(() => {
+                            profilePreview.parentElement.style.transform = 'scale(1)';
+                        }, 300);
+                    };
+                    
+                    reader.onerror = function() {
+                        alert('Error reading file');
+                        profilePreview.classList.remove('loading');
+                    };
+                    
+                    reader.readAsDataURL(file);
+                }
+            });
+            
+            // Form submission with validation
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Validate all fields
+                const inputs = form.querySelectorAll('input[required]');
+                let isValid = true;
+                
+                inputs.forEach(input => {
+                    if (!input.value.trim()) {
+                        input.style.borderColor = '#ff4444';
+                        isValid = false;
+                    }
+                });
+                
+                if (!isValid) {
+                    alert('Please fill in all required fields');
+                    return;
+                }
+                
+                // Collect form data
+                const formData = {
+                    gymName: form.gymName.value.trim(),
+                    firstName: form.firstName.value.trim(),
+                    lastName: form.lastName.value.trim(),
+                    email: form.email.value.trim(),
+                    phone: form.phone.value.trim(),
+                    address: form.address.value.trim(),
+                    profilePhoto: profilePhotoUrl
+                };
+                
+                // Save to localStorage
+                localStorage.setItem('gymOwnerProfile', JSON.stringify(formData));
+                
+                // Show success message
+                successMessage.style.display = 'flex';
+                form.style.opacity = '0.7';
+                form.style.pointerEvents = 'none';
+                
+                // Redirect to facilities page after delay
+                setTimeout(() => {
+                    window.location.href = 'Facilities.html';
+                }, 2000);
+            });
+            
+            // Add input validation styling
+            form.querySelectorAll('input').forEach(input => {
+                input.addEventListener('input', function() {
+                    if (this.value.trim()) {
+                        this.style.borderColor = '';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Profile | Titan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+        body {
+            background-color: #ffffff;
+            color: #000000;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #000;
+        }
+        .logo {
+            font-size: 35px;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .search-btn, .home-btn {
+            font-size: 24px;
+            color: #000;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 50%;
+        }
+        .search-btn:hover, .home-btn:hover {
+            transform: translateY(-2px);
+            background-color: #f0f0f0;
+        }
+        .search-container {
+            position: relative;
+        }
+        .search-input {
+            position: absolute;
+            right: 0;
+            top: 40px;
+            padding: 10px 15px;
+            border: 2px solid #000;
+            border-radius: 25px;
+            width: 250px;
+            outline: none;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(-10px);
+            z-index: 100;
+            display: none;
+        }
+        .search-container.active .search-input {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .search-results {
+            position: absolute;
+            right: 0;
+            top: 85px;
+            width: 300px;
+            max-height: 400px;
+            overflow-y: auto;
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            z-index: 1000;
+            display: none;
+        }
+        .search-result-item {
+            padding: 12px 15px;
+            border-bottom: 1px solid #f0f0f0;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .search-result-item:hover {
+            background-color: #f9f9f9;
+        }
+        .search-result-item h4 {
+            margin-bottom: 5px;
+            color: #000;
+        }
+        .search-result-item p {
+            font-size: 14px;
+            color: #666;
+        }
+        .profile-header {
+            display: flex;
+            padding: 20px 0;
+            margin-bottom: 30px;
+            align-items: center;
+            border: 2px solid #ccc;
+            border-radius: 10px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+        .profile-header:hover {
+            border-color: #000;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .profile-pic {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #000000;
+            margin-right: 50px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            color: #999;
+        }
+        .profile-pic:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .profile-info {
+            flex: 1;
+        }
+        .profile-name {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #000;
+        }
+        .profile-details {
+            margin-top: 20px;
+        }
+        .detail-item {
+            display: flex;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+        .detail-item i {
+            width: 24px;
+            margin-right: 10px;
+            color: #000;
+        }
+        .edit-profile-btn {
+            background-color: #000000;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            font-size: 16px;
+        }
+        .edit-profile-btn:hover {
+            background-color: #333333;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        @media (max-width: 768px) {
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .profile-pic {
+                margin-right: 0;
+                margin-bottom: 20px;
+            }
+            .search-container .search-input {
+                right: -80px;
+                width: 200px;
+            }
+            .search-results {
+                width: 250px;
+                right: -60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo"><image src="Group 1 (2).png">Core</image></div>
+            <div class="header-actions">
+                <div class="search-container" id="searchContainer">
+                    <i class="fas fa-search search-btn" id="searchBtn" title="Search gyms"></i>
+                    <input type="text" class="search-input" id="searchInput" placeholder="Search gyms...">
+                    <div class="search-results" id="searchResults"></div>
+                </div>
+                <a href="Main.html" class="home-btn" title="Home"><i class="fas fa-home"></i></a>
+            </div>
+        </header>
+
+        <div class="profile-header">
+            <div id="profilePhoto" class="profile-pic">
+                <i class="fas fa-user"></i>
+            </div>
+            <div class="profile-info">
+                <h1 class="profile-name" id="profileName">User Name</h1>
+                <div class="profile-details">
+                    <div class="detail-item">
+                        <i class="fas fa-ruler-vertical"></i>
+                        <span id="userHeight">0 cm</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-weight"></i>
+                        <span id="userWeight">0 kg</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-envelope"></i>
+                        <span id="userEmail">user@example.com</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-phone"></i>
+                        <span id="userPhone">+000 000 0000</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span id="userAddress">Address not set</span>
+                    </div>
+                </div>
+                <button class="edit-profile-btn" onclick="window.location.href='Registercustomer.html'">
+                    <i class="fas fa-edit"></i> Edit Profile
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Sample data - remove this in production
+            const sampleData = {
+                firstName: "John",
+                lastName: "Doe",
+                height: "175",
+                weight: "70",
+                email: "john@example.com",
+                phone: "+1234567890",
+                address: "123 Main St, City",
+                profilePhoto: "https://randomuser.me/api/portraits/men/1.jpg"
+            };
+            
+            // Gym database
+            const gyms = [
+                {
+                    name: "Power Fitness Gym",
+                    owner: "Rajesh Kumar",
+                    email: "powerfitness@example.com",
+                    phone: "+91 9876543210",
+                    address: "123 Fitness Street, Bandra West, Mumbai, Maharashtra 400050",
+                    photo: "https://images.unsplash.com/photo-1571902943202-507ec2618e8f",
+                    facilities: ["Cardio Machines", "Weight Training", "Yoga Classes", "Personal Trainers", "Locker Room"],
+                    photos: [
+                        "https://images.unsplash.com/photo-1571902943202-507ec2618e8f",
+                        "https://images.unsplash.com/photo-1581009137042-c552e485697a",
+                        "https://images.unsplash.com/photo-1534258936925-c58bed479fcb"
+                    ],
+                    file: "gym1.html"
+                },
+                {
+                    name: "Elite Body Fitness",
+                    owner: "Priya Sharma",
+                    email: "elitebody@example.com",
+                    phone: "+91 8765432109",
+                    address: "456 Wellness Road, Connaught Place, New Delhi 110001",
+                    photo: "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e",
+                    facilities: ["CrossFit", "Zumba", "Sauna", "Swimming Pool", "Personal Training"],
+                    photos: [
+                        "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e",
+                        "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b",
+                        "https://images.unsplash.com/photo-1545205597-3d9d02c29597"
+                    ],
+                    file: "gym2.html"
+                }
+            ];
+            
+            // Get the stored profile data or use sample data for demo
+            const profileData = JSON.parse(localStorage.getItem('userProfileData')) || 
+                               JSON.parse(localStorage.getItem('registrationData')) || 
+                               sampleData;
+            
+            // Update profile photo
+            const profilePhoto = document.getElementById('profilePhoto');
+            if (profileData.profilePhoto || profileData.photoURL) {
+                profilePhoto.innerHTML = '';
+                const img = document.createElement('img');
+                img.src = profileData.profilePhoto || profileData.photoURL;
+                img.alt = "Profile Picture";
+                img.style.width = '100%';
+                img.style.height = '100%';
+                img.style.borderRadius = '50%';
+                img.style.objectFit = 'cover';
+                profilePhoto.appendChild(img);
+            }
+            
+            // Update profile information
+            document.getElementById('profileName').textContent = 
+                `${profileData.firstName || ''} ${profileData.lastName || ''}`.trim() || 'User Name';
+            document.getElementById('userHeight').textContent = 
+                `${profileData.height || '0'} cm`;
+            document.getElementById('userWeight').textContent = 
+                `${profileData.weight || '0'} kg`;
+            document.getElementById('userEmail').textContent = 
+                profileData.email || 'user@example.com';
+            document.getElementById('userPhone').textContent = 
+                profileData.phone || '+000 000 0000';
+            document.getElementById('userAddress').textContent = 
+                profileData.address || 'Address not set';
+
+            // Search functionality
+            const searchBtn = document.getElementById('searchBtn');
+            const searchContainer = document.getElementById('searchContainer');
+            const searchInput = document.getElementById('searchInput');
+            const searchResults = document.getElementById('searchResults');
+
+            searchBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                searchContainer.classList.toggle('active');
+                if (searchContainer.classList.contains('active')) {
+                    searchInput.focus();
+                } else {
+                    searchResults.style.display = 'none';
+                }
+            });
+
+            searchInput.addEventListener('input', function() {
+                const searchTerm = searchInput.value.trim().toLowerCase();
+                if (searchTerm.length > 0) {
+                    const results = gyms.filter(gym => 
+                        gym.name.toLowerCase().includes(searchTerm) || 
+                        gym.address.toLowerCase().includes(searchTerm)
+                    );
+                    
+                    displaySearchResults(results);
+                } else {
+                    searchResults.style.display = 'none';
+                }
+            });
+
+            function displaySearchResults(results) {
+                searchResults.innerHTML = '';
+                
+                if (results.length === 0) {
+                    const noResults = document.createElement('div');
+                    noResults.className = 'search-result-item';
+                    noResults.textContent = 'No gyms found';
+                    searchResults.appendChild(noResults);
+                } else {
+                    results.forEach(gym => {
+                        const resultItem = document.createElement('div');
+                        resultItem.className = 'search-result-item';
+                        resultItem.innerHTML = `
+                            <h4>${gym.name}</h4>
+                            <p>${gym.address}</p>
+                        `;
+                        resultItem.addEventListener('click', () => {
+                            window.location.href = gym.file;
+                        });
+                        searchResults.appendChild(resultItem);
+                    });
+                }
+                
+                searchResults.style.display = 'block';
+            }
+
+            // Close search when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!searchContainer.contains(e.target)) {
+                    searchContainer.classList.remove('active');
+                    searchResults.style.display = 'none';
+                }
+            });
+
+            // Log that the script loaded
+            console.log('Profile page script loaded successfully');
+            console.log('Using profile data:', profileData);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+body {
+    background-color: #1a1a1a;
+    color: white;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+#auth-container, #cuisine-container {
+    text-align: center;
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+#login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+#login-form input {
+    padding: 10px;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+}
+
+#login-form button, #submit-btn {
+    padding: 10px;
+    font-size: 16px;
+    background-color: #ff6f61;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+#login-form button:hover, #submit-btn:hover {
+    background-color: #e65b50;
+}
+
+#cuisine-buttons {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.cuisine-btn {
+    padding: 15px;
+    font-size: 16px;
+    background-color: #333;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.cuisine-btn.selected {
+    background-color: #ff6f61;
+}
+
+.cuisine-btn:hover {
+    background-color: #555;
+}
